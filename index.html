@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ethical Pulse Survey Mockup</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #00152e;
+    font-size: 15px;
+  }
+  .mockup {
+    width: 904px;
+    min-height: 523px;
+    padding: 7px;
+  }
+  h1 {
+    margin: 0 0 19px;
+    color: #002b62;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .top-row p {
+    margin: 0;
+    font-size: 15.5px;
+  }
+
+  .toggle input,
+  .default-check input {
+    position: absolute;
+    opacity: 0;
+  }
+  .toggle {
+    cursor: pointer;
+    user-select: none;
+  }
+  .switch {
+    position: relative;
+    display: block;
+    width: 73px;
+    height: 32px;
+    border-radius: 18px;
+    background: #009e9a;
+  }
+  .switch::before {
+    content: "Yes";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    right: 5px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #f3f4f4;
+  }
+  .toggle input:not(:checked) + .switch {
+    background: #8b969b;
+  }
+  .toggle input:not(:checked) + .switch::before {
+    content: "No";
+    left: auto;
+    right: 14px;
+  }
+  .toggle input:not(:checked) + .switch::after {
+    right: 44px;
+  }
+
+  .field-block {
+    width: 554px;
+    margin-bottom: 20px;
+  }
+  .standalone-label,
+  .field-header label:first-child {
+    color: #6f777d;
+    font-weight: 400;
+  }
+  .standalone-label {
+    display: block;
+    margin-bottom: 13px;
+  }
+  .field-header {
+    width: 529px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .default-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    color: #101820;
+  }
+  .box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #0073bf;
+    border-radius: 3px;
+    background: white;
+    position: relative;
+  }
+  .default-check input:checked + .box::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 6px;
+    height: 12px;
+    border: solid #005ea8;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  input[type="text"],
+  select,
+  textarea {
+    width: 530px;
+    border: 1px solid #aebdc3;
+    color: #a7b5b7;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+  input[type="text"] {
+    height: 48px;
+    padding: 0 15px;
+    background: #f6f7f7;
+  }
+  select {
+    height: 48px;
+    padding: 0 12px;
+    background: white;
+    color: #00152e;
+  }
+  textarea {
+    height: 205px;
+    padding: 13px 10px;
+    resize: none;
+    background: #eceeee;
+    line-height: 1.35;
+  }
+  input:not(:disabled),
+  textarea:not(:disabled) {
+    background: white;
+    color: #00152e;
+  }
+  .warn {
+    width: 14px;
+    height: 14px;
+    color: #d3d4d6;
+  }
+  .survey-fields.is-off {
+    opacity: 0.42;
+    pointer-events: none;
+  }
+  .inline-toggle-row {
+    width: 530px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .inline-toggle-row .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .inline-toggle-row .toggle-label {
+    color: #00152e;
+    font-size: 14px;
+  }
+  .inline-toggle-row .switch {
+    width: 62px;
+    height: 28px;
+  }
+  .inline-toggle-row .switch::before {
+    font-size: 12px;
+    left: 10px;
+  }
+  .inline-toggle-row .switch::after {
+    width: 20px;
+    height: 20px;
+    top: 4px;
+    right: 4px;
+  }
+  .inline-toggle-row .toggle input:not(:checked) + .switch::before {
+    right: 10px;
+  }
+  .inline-toggle-row .toggle input:not(:checked) + .switch::after {
+    right: 38px;
+  }
+  .inline-toggle-row.is-hidden {
+    display: none;
+  }
+  .image-config {
+    width: 770px;
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+  .image-config h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    color: #0a2f63;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .image-grid {
+    display: grid;
+    grid-template-columns: 306px 1fr;
+    column-gap: 28px;
+    align-items: start;
+  }
+  .image-meta {
+    padding-top: 36px;
+  }
+  .upload-pair {
+    display: flex;
+    gap: 10px;
+  }
+  .upload-card {
+    width: 148px;
+  }
+  .upload-title {
+    text-align: center;
+    margin-bottom: 4px;
+    font-size: 15px;
+    line-height: 1.06;
+    color: #101820;
+  }
+  .upload-frame {
+    border: 1px solid #95a8af;
+    background: #f2f5f6;
+  }
+  .upload-size {
+    height: 23px;
+    border-bottom: 1px solid #95a8af;
+    font-size: 11px;
+    line-height: 23px;
+    text-align: center;
+    color: #101820;
+    background: #f6f8f9;
+  }
+  .upload-zone {
+    position: relative;
+    height: 152px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .upload-zone input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .upload-placeholder {
+    color: #dbe2e5;
+    font-size: 34px;
+    line-height: 1;
+    user-select: none;
+  }
+  .upload-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  .upload-zone.has-image .upload-preview {
+    display: block;
+  }
+  .upload-zone.has-image .upload-placeholder {
+    display: none;
+  }
+  .image-meta .meta-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 18px;
+    color: #5f6e74;
+  }
+  .image-meta textarea,
+  .image-meta input[type="text"] {
+    width: 100%;
+    border: 1px solid #95a8af;
+    color: #66767d;
+    background: #f4f7f8;
+    font-size: 15px;
+    padding: 8px 10px;
+  }
+  .image-meta textarea {
+    height: 72px;
+    margin-bottom: 12px;
+    resize: none;
+  }
+  .image-meta input[type="text"] {
+    height: 40px;
+  }
+</style>
+</head>
+<body>
+  <main class="mockup">
+    <h1>Ethical Pulse survey</h1>
+
+    <div class="top-row">
+      <p>Do you want to add an Ethical Pulse Survey to this course?</p>
+      <label class="toggle" aria-label="Add Ethical Pulse Survey">
+        <input id="surveyToggle" type="checkbox" checked />
+        <span class="switch"></span>
+      </label>
+    </div>
+
+    <section id="surveyFields" class="survey-fields">
+      <div class="field-block">
+        <label class="standalone-label" for="surveyId">Survey ID</label>
+        <div class="input-row">
+          <select id="surveyId">
+            <option value="pulseSurvey_1" selected>pulseSurvey_1</option>
+            <option value="ECP_2.0">ECP_2.0</option>
+          </select>
+          <span class="warn">▲</span>
+        </div>
+        <div id="clientPreventRow" class="inline-toggle-row is-hidden">
+          <span class="toggle-label">Prevent deactivation by client [LRN Only]</span>
+          <label class="toggle" aria-label="Prevent deactivation by client">
+            <input id="clientPreventToggle" type="checkbox" checked />
+            <span class="switch"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="field-header">
+          <label for="surveyTitle">Survey Title</label>
+          <label class="default-check">
+            <input type="checkbox" checked data-target="surveyTitle" />
+            <span class="box"></span>
+            <span>Use Default</span>
+          </label>
+        </div>
+        <div class="input-row">
+          <input id="surveyTitle" type="text" value="Ethical Pulse survey" disabled />
+          <span class="warn">▲</span>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="field-header">
+          <label for="surveyIntro">Survey Introduction Text</label>
+          <label class="default-check">
+            <input type="checkbox" checked data-target="surveyIntro" />
+            <span class="box"></span>
+            <span>Use Default</span>
+          </label>
+        </div>
+        <div class="input-row">
+          <textarea id="surveyIntro" disabled>Our collective day-to-day experiences represent our company culture in action. By answering a few questions, you’ll give us valuable insights on where we are today so we can work together, towards an even better tomorrow.
+
+Your confidentiality is important. A third-party partner is administering this survey and collecting all data. No one from our organisation has access to the data, and we will only receive aggregated results.</textarea>
+          <span class="warn">▲</span>
+        </div>
+      </div>
+
+      <section class="image-config" aria-label="Background image">
+        <h2>Background Image</h2>
+        <div class="image-grid">
+          <div class="upload-pair">
+            <div class="upload-card">
+              <div class="upload-title">Desktop &amp; Tablet<br />(Landscape)</div>
+              <div class="upload-frame">
+                <div class="upload-size">1920x1080px</div>
+                <label class="upload-zone" for="bgDesktopUpload">
+                  <input id="bgDesktopUpload" type="file" accept="image/*" />
+                  <img class="upload-preview" alt="Desktop and tablet landscape background preview" />
+                  <span class="upload-placeholder">&#128444;</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="upload-card">
+              <div class="upload-title">Mobile &amp; Tablet<br />(Portrait)</div>
+              <div class="upload-frame">
+                <div class="upload-size">680x260px</div>
+                <label class="upload-zone" for="bgMobileUpload">
+                  <input id="bgMobileUpload" type="file" accept="image/*" />
+                  <img class="upload-preview" alt="Mobile and tablet portrait background preview" />
+                  <span class="upload-placeholder">&#128444;</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="image-meta">
+            <label class="meta-label" for="bgDescription">Image Description</label>
+            <textarea id="bgDescription" placeholder="Enter Image Description Here"></textarea>
+            <label class="meta-label" for="bgAltText">Alternate Text</label>
+            <input id="bgAltText" type="text" placeholder="Enter Alternate Text Here" />
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+<script>
+  const surveyToggle = document.getElementById("surveyToggle");
+  const surveyFields = document.getElementById("surveyFields");
+  const surveyId = document.getElementById("surveyId");
+  const clientPreventRow = document.getElementById("clientPreventRow");
+
+  surveyToggle.addEventListener("change", () => {
+    surveyFields.classList.toggle("is-off", !surveyToggle.checked);
+  });
+
+  const syncClientPreventRow = () => {
+    clientPreventRow.classList.toggle("is-hidden", surveyId.value !== "ECP_2.0");
+  };
+
+  surveyId.addEventListener("change", syncClientPreventRow);
+  syncClientPreventRow();
+
+  document.querySelectorAll(".default-check input").forEach((checkbox) => {
+    const sync = () => {
+      document.getElementById(checkbox.dataset.target).disabled = checkbox.checked;
+    };
+    checkbox.addEventListener("change", sync);
+    sync();
+  });
+
+  document.querySelectorAll(".upload-zone input[type='file']").forEach((input) => {
+    const zone = input.closest(".upload-zone");
+    const preview = zone.querySelector(".upload-preview");
+
+    input.addEventListener("change", () => {
+      const [file] = input.files;
+
+      if (!file) {
+        preview.removeAttribute("src");
+        zone.classList.remove("has-image");
+        return;
+      }
+
+      preview.src = URL.createObjectURL(file);
+      zone.classList.add("has-image");
+    });
+  });
+</script>
+</body>
+</html>
