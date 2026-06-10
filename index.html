@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="google" content="notranslate" />
 <title>Ethical Pulse Survey Mockup</title>
 <style>
   * { box-sizing: border-box; }
@@ -178,6 +179,9 @@
     opacity: 0.42;
     pointer-events: none;
   }
+  .survey-fields.is-hidden {
+    display: none;
+  }
   .inline-toggle-row {
     width: 530px;
     margin-top: 10px;
@@ -215,6 +219,19 @@
     right: 38px;
   }
   .inline-toggle-row.is-hidden {
+    display: none;
+  }
+  .survey-warning {
+    width: 530px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid #d9a441;
+    background: #fff7e6;
+    color: #6b4a00;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .survey-warning.is-hidden {
     display: none;
   }
   .image-config {
@@ -354,6 +371,9 @@
             <span class="switch"></span>
           </label>
         </div>
+        <div id="surveyIdWarning" class="survey-warning is-hidden" role="alert" aria-live="polite">
+          If you Save and Exit with this survey selected you will no longer have the option to revert back to pulseSurvey_1
+        </div>
       </div>
 
       <div class="field-block">
@@ -433,13 +453,20 @@ Your confidentiality is important. A third-party partner is administering this s
   const surveyFields = document.getElementById("surveyFields");
   const surveyId = document.getElementById("surveyId");
   const clientPreventRow = document.getElementById("clientPreventRow");
+  const surveyIdWarning = document.getElementById("surveyIdWarning");
 
-  surveyToggle.addEventListener("change", () => {
+  const syncSurveyVisibility = () => {
     surveyFields.classList.toggle("is-off", !surveyToggle.checked);
-  });
+    surveyFields.classList.toggle("is-hidden", !surveyToggle.checked);
+  };
+
+  surveyToggle.addEventListener("change", syncSurveyVisibility);
+  syncSurveyVisibility();
 
   const syncClientPreventRow = () => {
-    clientPreventRow.classList.toggle("is-hidden", surveyId.value !== "ECP_2.0");
+    const isEcp = surveyId.value === "ECP_2.0";
+    clientPreventRow.classList.toggle("is-hidden", !isEcp);
+    surveyIdWarning.classList.toggle("is-hidden", !isEcp);
   };
 
   surveyId.addEventListener("change", syncClientPreventRow);
